@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wędkarski Second Hand Sklep 🎣</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: url('https://images.unsplash.com/photo-1710273330112-1461aa903ac7?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  transition: background 0.5s ease-in-out;
+}
+
+/* Nagłówek */
+header {
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 2em; }
+
+/* Menu */
+nav {
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 12px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+nav a:hover { color: #ffcc00; }
+
+/* Sekcje */
+section, main {
+  display: none;
+  padding: 30px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.active { display: block; }
+
+/* Produkty */
+.product {
+  background: rgba(0,0,0,0.75);
+  padding: 15px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  margin: 15px;
+  display: inline-block;
+  box-shadow: 0 0 10px rgba(0,0,0,0.7);
+}
+.product img { width: 100%; border-radius: 8px; }
+.product button {
+  background-color: #ffcc00;
+  color: black;
+  border: none;
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.product button:hover { background-color: #ffaa00; }
+.product button:disabled { background: gray; color: #ccc; }
+
+/* Sekcja O nas */
+#onas {
+  background: rgba(0,0,0,0.8);
+  border-radius: 15px;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+  line-height: 1.7;
+}
+#onas h2 { color: #ffcc00; }
+#onas img { width: 80%; max-width: 600px; border-radius: 15px; margin: 20px 0; }
+
+/* Sekcja Kontakt */
+#kontakt {
+  background: rgba(0,0,0,0.8);
+  border-radius: 15px;
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+}
+#kontakt form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+#kontakt input, #kontakt textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+#kontakt button {
+  background-color: #ffcc00;
+  color: black;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+#kontakt button:hover { background-color: #ffaa00; }
+
+/* Sekcja Porady */
+#porady {
+  background: rgba(0,0,0,0.8);
+  border-radius: 15px;
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+#porady h2 { color: #ffcc00; }
+#porady ul { text-align: left; }
+
+/* Sekcja Regulamin */
+#regulamin {
+  background: rgba(0,0,0,0.8);
+  border-radius: 15px;
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+  text-align: left;
+}
+#regulamin h2 { color: #ffcc00; }
+
+/* Stopka */
+footer {
+  background: rgba(0,0,0,0.8);
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9em;
+  margin-top: 30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎣 Wędkarski Second Hand Sklep</h1>
+  <p>Używany sprzęt wędkarski w świetnym stanie – daj drugie życie swojemu hobby!</p>
+</header>
+
+<nav>
+  <a onclick="pokazSekcje('produkty')">Produkty</a>
+  <a onclick="pokazSekcje('onas')">O nas</a>
+  <a onclick="pokazSekcje('porady')">Porady</a>
+  <a onclick="pokazSekcje('kontakt')">Kontakt</a>
+  <a onclick="pokazSekcje('regulamin')">Regulamin</a>
+</nav>
+
+<!-- Produkty -->
+<main id="produkty" class="active">
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1573821663917-2f7a2a0ff1f2?auto=format&fit=crop&w=700&q=80" alt="Wędka Shimano">
+    <h3>Wędka Shimano 2.4m</h3>
+    <p>Stan: bardzo dobry | Cena: 180 zł</p>
+    <button disabled>Kupiono ✅</button>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1581948920588-24d0f84e3a77?auto=format&fit=crop&w=700&q=80" alt="Kołowrotek Daiwa">
+    <h3>Kołowrotek Daiwa</h3>
+    <p>Stan: używany | Cena: 120 zł</p>
+    <button onclick="alert('Zamówienie przyjęte! Skontaktujemy się przez e-mail.')">Kup teraz</button>
+  </div>
+</main>
+
+<!-- O nas -->
+<section id="onas">
+  <h2>O nas</h2>
+  <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80" alt="Wędkarz nad jeziorem">
+  <p><b>Wędkarski Second Hand</b> to wyjątkowe miejsce dla wszystkich, którzy kochają wędkarstwo i chcą oszczędzać. 
+  Oferujemy używany sprzęt wędkarski – wędki, kołowrotki, akcesoria – w doskonałym stanie i w atrakcyjnych cenach.</p>
+  <p>Działamy od 2020 roku i wierzymy, że każdy sprzęt może dostać drugą szansę. Wspieramy ekologię i zrównoważony rozwój!</p>
+  <p>Każdy produkt jest sprawdzany przez doświadczonych wędkarzy, a Twoje zadowolenie jest dla nas priorytetem.</p>
+</section>
+
+<!-- Porady -->
+<section id="porady">
+  <h2>💡 Porady wędkarskie</h2>
+  <ul>
+    <li>🪱 <b>Nie używaj nowych przynęt na raz</b> – testuj pojedynczo, żeby wiedzieć, co działa.</li>
+    <li>🎣 <b>Rano i wieczorem</b> – to najlepsze pory na połów.</li>
+    <li>🧤 <b>Dbaj o sprzęt</b> – po każdym wypadzie przemyj i wysusz.</li>
+    <li>🪶 <b>Sprawdź lokalne przepisy</b> – zawsze łów zgodnie z zasadami.</li>
+  </ul>
+</section>
+
+<!-- Kontakt -->
+<section id="kontakt">
+  <h2>✉️ Skontaktuj się z nami</h2>
+  <form onsubmit="wyslijWiadomosc(event)">
+    <input type="text" id="imie" placeholder="Twoje imię" required>
+    <input type="email" id="email" placeholder="Twój e-mail" required>
+    <textarea id="wiadomosc" rows="5" placeholder="Treść wiadomości..." required></textarea>
+    <button type="submit">Wyślij wiadomość</button>
+  </form>
+</section>
+
+<!-- Regulamin -->
+<section id="regulamin">
+  <h2>📜 Regulamin sklepu</h2>
+  <p>1️⃣ Wszystkie produkty są używane, dokładnie opisane i sprawdzone przed sprzedażą.</p>
+  <p>2️⃣ Zakupione przedmioty nie podlegają zwrotowi, chyba że ustalono inaczej z właścicielem.</p>
+  <p>3️⃣ Po kliknięciu „Kup teraz” klient zobowiązuje się do dokonania płatności w ciągu 7 dni.</p>
+  <p>4️⃣ Sprzedający nie odpowiada za uszkodzenia powstałe podczas transportu, jeśli nie wykupiono opcji ubezpieczenia.</p>
+  <p>5️⃣ Kontakt z administratorem: <b>koziolw457@gmail.com</b></p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Wędkarski Second Hand Sklep | Kontakt: <a href="mailto:koziolw457@gmail.com">koziolw457@gmail.com</a></p>
+</footer>
+
+<script>
+function pokazSekcje(id) {
+  document.querySelectorAll("main, section").forEach(el => el.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function wyslijWiadomosc(e) {
+  e.preventDefault();
+  const imie = document.getElementById("imie").value;
+  alert(`Dziękujemy ${imie}! Twoja wiadomość została wysłana. Skontaktujemy się wkrótce.`);
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>
